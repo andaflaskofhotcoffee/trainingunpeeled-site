@@ -154,7 +154,7 @@ h3{font-family:var(--display);font-weight:700;letter-spacing:-.015em;line-height
 .about{padding:120px 0}
 .about .wrap{display:grid;grid-template-columns:320px 1fr;gap:70px;align-items:center}
 .about .ph{aspect-ratio:1;border-radius:50%;background:var(--lemon);overflow:hidden;position:relative}
-.about .ph img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:122%;max-width:none}
+.about .ph img{position:absolute;bottom:-12%;left:50%;transform:translateX(-50%);width:106%;height:auto;max-width:none}
 .about p{max-width:36em}
 .about p+p{margin-top:16px}
 @media (max-width:900px){.about .wrap{grid-template-columns:1fr;gap:30px}.about .ph{width:220px}}
