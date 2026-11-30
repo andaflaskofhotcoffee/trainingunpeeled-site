@@ -1,0 +1,6 @@
+# © 2026 Nicholas Kennard. All rights reserved. This tool is the exclusive intellectual property of Nicholas Kennard. Unauthorised use, reproduction, or distribution of this tool, in whole or in part, is strictly prohibited without the express written consent of Nicholas Kennard.
+# How to report a security problem with trainingunpeeled.com
+Contact: mailto:hello@trainingunpeeled.com
+Expires: 2027-11-30T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://trainingunpeeled.com/.well-known/security.txt
