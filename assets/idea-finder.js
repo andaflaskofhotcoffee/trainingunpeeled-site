@@ -9,12 +9,12 @@ function track(name,p){try{window.dataLayer&&window.dataLayer.push(Object.assign
 function card(i,big){
   var sv=getSaved().indexOf(i.id)>-1, c=D.challenges[i.challenge];
   var prompt=esc(i.prompt).replace(/\[([^\]]+)\]/g,'<mark>[$1]</mark>');
-  return '<article class="idea'+(big?' big':'')+'" id="idea-'+i.id+'"><div class="i-top"><span class="tag t-'+i.challenge+'">'+c.short+'</span><span class="mins">About '+i.mins+' min</span></div>'+
-  '<h3>'+esc(i.title)+'</h3><p class="why">'+esc(i.why)+'</p>'+
-  '<div class="prompt"><div class="p-head"><b>Try this prompt</b><button type="button" class="copy" data-id="'+i.id+'">Copy</button></div><p>'+prompt+'</p></div>'+
-  '<p class="check"><span class="pq">Peel Test '+i.peel+'</span>'+esc(i.check)+'</p>'+
-  '<div class="i-foot"><button type="button" class="save'+(sv?' on':'')+'" data-id="'+i.id+'" aria-pressed="'+sv+'">'+(sv?'Saved':'Save idea')+'</button>'+
-  (i.evidence?'<a href="'+i.evidence+'">See the evidence</a>':'')+'<a href="#idea-'+i.id+'" class="share" data-id="'+i.id+'">Copy link</a></div></article>';
+  return '<article class="idea'+(big?' big':'')+'" id="idea-'+i.id+'"><div class="i-top"><span class="i-tag t-'+i.challenge+'">'+c.short+'</span><span class="i-mins">About '+i.mins+' min</span></div>'+
+  '<h3>'+esc(i.title)+'</h3><p class="i-why">'+esc(i.why)+'</p>'+
+  '<div class="i-prompt"><div class="p-head"><b>Try this prompt</b><button type="button" class="i-copy" data-id="'+i.id+'">Copy</button></div><p>'+prompt+'</p></div>'+
+  '<p class="i-check"><span class="pq">Peel Test '+i.peel+'</span>'+esc(i.check)+'</p>'+
+  '<div class="i-foot"><button type="button" class="i-save'+(sv?' on':'')+'" data-id="'+i.id+'" aria-pressed="'+sv+'">'+(sv?'Saved':'Save idea')+'</button>'+
+  (i.evidence?'<a href="'+i.evidence+'">See the evidence</a>':'')+'<a href="#idea-'+i.id+'" class="i-share" data-id="'+i.id+'">Copy link</a></div></article>';
 }
 function weekIdea(){var now=new Date(),mon=new Date(Date.UTC(2026,10,30));var w=Math.floor((now-mon)/6048e5);var n=D.ideas.length;return D.ideas[((w%n)+n)%n];}
 function chips(){
@@ -40,13 +40,13 @@ function copyText(t,btn,label){
   function fallback(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
 }
 document.addEventListener('click',function(e){
-  var b=e.target.closest('button,a.share');if(!b)return;
+  var b=e.target.closest('button,a.i-share');if(!b)return;
   if(b.dataset.r){st.role=b.dataset.r;render();track('idea_filter',{role:st.role});return}
   if(b.dataset.c){st.chal=b.dataset.c;render();track('idea_filter',{challenge:st.chal});document.getElementById('count').scrollIntoView({behavior:'smooth',block:'start'});return}
   var id=b.dataset.id,idea=id&&D.ideas.filter(function(i){return i.id===id})[0];
-  if(b.classList.contains('copy')&&idea){copyText(idea.prompt,b);track('idea_copy',{idea:id});}
-  else if(b.classList.contains('save')&&idea){var s=getSaved(),k=s.indexOf(id);if(k>-1)s.splice(k,1);else s.unshift(id);setSaved(s);render();track('idea_save',{idea:id});}
-  else if(b.classList.contains('share')&&idea){e.preventDefault();copyText(location.origin+location.pathname+'#idea-'+id,b,'Link copied');}
+  if(b.classList.contains('i-copy')&&idea){copyText(idea.prompt,b);track('idea_copy',{idea:id});}
+  else if(b.classList.contains('i-save')&&idea){var s=getSaved(),k=s.indexOf(id);if(k>-1)s.splice(k,1);else s.unshift(id);setSaved(s);render();track('idea_save',{idea:id});}
+  else if(b.classList.contains('i-share')&&idea){e.preventDefault();copyText(location.origin+location.pathname+'#idea-'+id,b,'Link copied');}
   else if(b.id==='surprise'){var i=D.ideas[Math.floor(Math.random()*D.ideas.length)];st.chal=i.challenge;st.role='all';render();var el=document.querySelector('#list #idea-'+i.id);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');}track('idea_surprise');}
 });
 var q=new URLSearchParams(location.search);if(D.challenges[q.get('c')])st.chal=q.get('c');if(D.roles[q.get('r')])st.role=q.get('r');
